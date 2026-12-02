@@ -3,10 +3,8 @@ package com.example.work.Models.Entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.GenericGenerator;
 
 @Entity
-
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -15,8 +13,7 @@ import org.hibernate.annotations.GenericGenerator;
 @Table(name = "usuario")
 public class UserModel {
     @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "org.hibernate.id.UUIDGenerator")
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(updatable = false, nullable = false, length = 150, unique = true)
     private String id;
 
