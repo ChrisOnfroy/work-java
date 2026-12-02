@@ -9,7 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<UserModel, String> {
-    UserModel findByUsername(String username);
+    UserModel findByName(String name);
 
     Optional<UserModel> findByDocument(String document);
 
