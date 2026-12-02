@@ -33,5 +33,4 @@ build/
 .vscode/
 
 ### Variables de entorno locales ###
-.env
-src/main/resources/.env
+
