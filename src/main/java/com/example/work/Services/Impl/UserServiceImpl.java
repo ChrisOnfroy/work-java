@@ -3,9 +3,11 @@ package com.example.work.Services.Impl;
 import com.example.work.Models.Dto.UserModelDto;
 import com.example.work.Models.Entities.UserModel;
 import com.example.work.Services.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     @Override
     public UserModel getUserBydocument(String document) {
