@@ -13,9 +13,8 @@ import lombok.Setter;
 @Setter
 @Getter
 public class UserModelDto {
-    public String id;
-    public String document;
-    public String name;
-    public String email;
-    public String phone;
+    private String document;
+    private String name;
+    private String email;
+    private String phone;
 }
