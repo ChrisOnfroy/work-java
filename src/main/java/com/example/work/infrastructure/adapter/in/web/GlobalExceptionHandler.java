@@ -6,8 +6,7 @@ import com.example.work.domain.exception.InvalidImageException;
 import com.example.work.domain.exception.InvalidProductException;
 import com.example.work.domain.exception.ProductImageNotFoundException;
 import com.example.work.domain.exception.ProductNotFoundException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
@@ -24,10 +23,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Traduce las excepciones del dominio y de Spring a respuestas HTTP (RFC 9457 ProblemDetail). */
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-
-    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler({ProductNotFoundException.class, ProductImageNotFoundException.class})
     public ProblemDetail handleNotFound(RuntimeException ex) {
