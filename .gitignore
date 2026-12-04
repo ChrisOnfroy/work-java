@@ -32,9 +32,6 @@ build/
 ### VS Code ###
 .vscode/
 
-### Variables de entorno locales ###
-.env
-
 ### Imágenes subidas ###
 uploads/
 
