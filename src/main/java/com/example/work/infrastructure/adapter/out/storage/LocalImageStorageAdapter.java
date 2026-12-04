@@ -3,6 +3,7 @@ package com.example.work.infrastructure.adapter.out.storage;
 import com.example.work.domain.exception.ImageStorageException;
 import com.example.work.domain.port.out.ImageStoragePort;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -17,6 +18,7 @@ import java.util.UUID;
  * S3, Azure Blob u otro servicio solo requiere otra implementación de {@link ImageStoragePort}.
  */
 @Component
+@ConditionalOnProperty(name = "app.storage.type", havingValue = "local", matchIfMissing = true)
 public class LocalImageStorageAdapter implements ImageStoragePort {
 
     private final Path root;
