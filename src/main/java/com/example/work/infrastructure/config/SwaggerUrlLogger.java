@@ -1,4 +1,4 @@
-package com.example.work.Config;
+package com.example.work.infrastructure.config;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -1,4 +1,4 @@
-package com.example.work.Config;
+package com.example.work.infrastructure.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -13,7 +13,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("Work API")
-                        .description("API REST para la gestión de usuarios")
+                        .description("API REST para la gestión de productos y sus imágenes")
                         .version("v1"));
     }
 }
