@@ -36,7 +36,7 @@ import java.util.List;
 
 /** Adaptador de entrada REST: traduce HTTP a llamadas a los puertos de entrada del dominio. */
 @RestController
-@RequestMapping("/api/products")
+@RequestMapping(ApiRoutes.PRODUCTS_V1)
 @RequiredArgsConstructor
 @Tag(name = "Productos", description = "CRUD de productos y gestión de su imagen")
 public class ProductController {
