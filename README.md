@@ -43,18 +43,18 @@ JPA, el disco ni HTTP; cada detalle técnico se puede reemplazar sin tocar las r
 
 ## Endpoints
 
-Base: `/api/products`. Documentación interactiva: **http://localhost:8080/swagger-ui.html**
+Base: `/api/v1/products`. Documentación interactiva: **http://localhost:8080/swagger-ui.html**
 
 | Método | Ruta | Descripción |
 |---|---|---|
-| POST | `/api/products` | Crear producto (201) |
-| GET | `/api/products?status=ACTIVE` | Listar (filtro de estado opcional) |
-| GET | `/api/products/{id}` | Consultar uno |
-| PUT | `/api/products/{id}` | Actualizar |
-| DELETE | `/api/products/{id}` | Eliminar producto **y su imagen** (204) |
-| POST | `/api/products/{id}/image` | Cargar imagen (`multipart/form-data`, campo `file`); 409 si ya tiene |
-| PUT | `/api/products/{id}/image` | Reemplazar imagen (borra la anterior) |
-| GET | `/api/products/{id}/image` | Descargar la imagen |
+| POST | `/api/v1/products` | Crear producto (201) |
+| GET | `/api/v1/products?status=ACTIVE` | Listar (filtro de estado opcional) |
+| GET | `/api/v1/products/{id}` | Consultar uno |
+| PUT | `/api/v1/products/{id}` | Actualizar |
+| DELETE | `/api/v1/products/{id}` | Eliminar producto **y su imagen** (204) |
+| POST | `/api/v1/products/{id}/image` | Cargar imagen (`multipart/form-data`, campo `file`); 409 si ya tiene |
+| PUT | `/api/v1/products/{id}/image` | Reemplazar imagen (borra la anterior) |
+| GET | `/api/v1/products/{id}/image` | Descargar la imagen |
 
 **Imágenes:** solo JPG, PNG o WebP, máximo 5 MB. El formato se verifica por el contenido real del archivo,
 no por su extensión ni por el `Content-Type` que envíe el cliente.
