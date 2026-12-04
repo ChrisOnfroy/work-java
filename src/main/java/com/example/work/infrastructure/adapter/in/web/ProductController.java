@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -36,16 +37,12 @@ import java.util.List;
 /** Adaptador de entrada REST: traduce HTTP a llamadas a los puertos de entrada del dominio. */
 @RestController
 @RequestMapping("/api/products")
+@RequiredArgsConstructor
 @Tag(name = "Productos", description = "CRUD de productos y gestión de su imagen")
 public class ProductController {
 
     private final ProductUseCase productUseCase;
     private final ProductImageUseCase imageUseCase;
-
-    public ProductController(ProductUseCase productUseCase, ProductImageUseCase imageUseCase) {
-        this.productUseCase = productUseCase;
-        this.imageUseCase = imageUseCase;
-    }
 
     @PostMapping
     @Operation(summary = "Crear un producto")

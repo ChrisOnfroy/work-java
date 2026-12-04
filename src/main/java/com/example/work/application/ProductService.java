@@ -11,6 +11,7 @@ import com.example.work.domain.port.in.ProductUseCase;
 import com.example.work.domain.port.in.SaveProductCommand;
 import com.example.work.domain.port.out.ImageStoragePort;
 import com.example.work.domain.port.out.ProductRepositoryPort;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -24,17 +25,13 @@ import java.util.List;
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ProductService implements ProductUseCase, ProductImageUseCase {
 
     private static final Logger log = LoggerFactory.getLogger(ProductService.class);
 
     private final ProductRepositoryPort products;
     private final ImageStoragePort images;
-
-    public ProductService(ProductRepositoryPort products, ImageStoragePort images) {
-        this.products = products;
-        this.images = images;
-    }
 
     @Override
     public Product create(SaveProductCommand command) {

@@ -3,6 +3,7 @@ package com.example.work.infrastructure.adapter.out.persistence;
 import com.example.work.domain.model.Product;
 import com.example.work.domain.model.ProductStatus;
 import com.example.work.domain.port.out.ProductRepositoryPort;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
@@ -11,13 +12,10 @@ import java.util.Optional;
 
 /** Adaptador de salida: implementa el puerto de persistencia usando Spring Data JPA. */
 @Component
+@RequiredArgsConstructor
 class ProductPersistenceAdapter implements ProductRepositoryPort {
 
     private final ProductJpaRepository jpaRepository;
-
-    ProductPersistenceAdapter(ProductJpaRepository jpaRepository) {
-        this.jpaRepository = jpaRepository;
-    }
 
     @Override
     public Product save(Product product) {
