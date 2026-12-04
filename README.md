@@ -34,7 +34,7 @@ com.example.work
 └── infrastructure
     ├── adapter/in/web             Controller REST, DTOs, manejo global de errores
     ├── adapter/out/persistence    Entidad JPA, repositorio Spring Data, adaptador
-    ├── adapter/out/storage        Imágenes en disco (se puede cambiar por S3, etc.)
+    ├── adapter/out/storage        Imágenes en disco local o en Azure Blob Storage
     └── config                     OpenAPI
 ```
 
@@ -75,10 +75,36 @@ cp .env.example .env     # y complete DB_PASSWORD (y DB_URL / DB_USER si cambian
 | `DB_URL` | URL JDBC de PostgreSQL | `jdbc:postgresql://localhost:5432/work` |
 | `DB_USER` | Usuario | `postgres` |
 | `DB_PASSWORD` | Contraseña | *(obligatoria)* |
-| `IMAGE_STORAGE_PATH` | Carpeta de imágenes | `./uploads` |
+| `STORAGE_TYPE` | Dónde se guardan las imágenes: `local` o `azure` | `local` |
+| `IMAGE_STORAGE_PATH` | Carpeta de imágenes (con `local`) | `./uploads` |
+| `AZURE_STORAGE_ENDPOINT` | `https://<cuenta>.blob.core.windows.net` (con `azure`) | — |
+| `AZURE_STORAGE_CONNECTION_STRING` | Alternativa al endpoint (con `azure`) | — |
+| `AZURE_STORAGE_CONTAINER` | Contenedor de Blob Storage | `product-images` |
 | `SHOW_SQL` | Mostrar SQL de Hibernate | `false` |
 
 `.env` está en `.gitignore`. En producción defina estas variables directamente en el entorno.
+
+## Despliegue en Azure (App Service + PostgreSQL + Blob Storage)
+
+El almacenamiento de imágenes es un puerto (`ImageStoragePort`): con `STORAGE_TYPE=azure` se usa
+`AzureBlobImageStorageAdapter` y no cambia nada del dominio ni de la API. En App Service el disco local
+no es persistente, por eso las imágenes deben ir a Blob Storage.
+
+Variables de entorno en *App Service → Configuración*:
+
+| Variable | Valor |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://<servidor>.postgres.database.azure.com:5432/work?sslmode=require` |
+| `DB_USER` / `DB_PASSWORD` | Usuario y contraseña de Azure Database for PostgreSQL |
+| `STORAGE_TYPE` | `azure` |
+| `AZURE_STORAGE_ENDPOINT` | `https://<cuenta>.blob.core.windows.net` |
+| `WEBSITES_PORT` | `8080` |
+
+- **Identidad administrada (recomendada):** active la identidad del App Service y asígnele el rol
+  *Storage Blob Data Contributor* sobre la cuenta. No se guarda ningún secreto. En local funciona con `az login`.
+- **Alternativa:** defina `AZURE_STORAGE_CONNECTION_STRING` en lugar del endpoint.
+- El contenedor (`product-images`) se crea solo al arrancar y es privado: las imágenes se sirven por la API.
+- En PostgreSQL, permita el acceso desde el App Service en las reglas de red del servidor.
 
 ## Ejecutar y probar
 
